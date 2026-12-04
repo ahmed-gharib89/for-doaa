@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Doaa</title>
+<meta name="description" content="A little something for Doaa, with all my love.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1b0f0b;
+    --ember: #2a1510;
+    --rust: #b4532a;
+    --terracotta: #c96a43;
+    --blush: #f2c6b0;
+    --cream: #fbefe4;
+    --gold: #e0b46a;
+    --rose: #a3172b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(ellipse at top, #3a1c12 0%, var(--night) 60%) fixed;
+    color: var(--cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; height: 100vh; }
+
+  #petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+  /* ---------- Envelope intro ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 20;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 40%, #4a2418, var(--night) 70%);
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+  #intro.gone { opacity: 0; visibility: hidden; }
+  .intro-text { text-align: center; margin-bottom: 2.2rem; }
+  .intro-text p { letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; color: var(--blush); opacity: .8; }
+  .intro-text h2 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(2.4rem, 8vw, 3.6rem); color: var(--cream); }
+  .envelope {
+    position: relative; width: min(320px, 82vw); aspect-ratio: 3 / 2;
+    background: linear-gradient(160deg, #d9845c, var(--rust));
+    border-radius: 6px; cursor: pointer;
+    box-shadow: 0 30px 60px rgba(0,0,0,.55);
+    animation: bob 3s ease-in-out infinite;
+    border: none;
+  }
+  .envelope::before { /* front pocket with a V cut, hides the note until it slides out */
+    content: ""; position: absolute; inset: 0; border-radius: 6px;
+    background: linear-gradient(160deg, #cf7550, #a84d29);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+  }
+  .flap {
+    position: absolute; top: 0; left: 0; right: 0; height: 60%;
+    background: linear-gradient(180deg, #e39a72, #c96a43);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top; transition: transform .8s ease; z-index: 4;
+  }
+  .seal {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    width: 62px; height: 62px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d23a4c, var(--rose) 60%, #6d0e1b);
+    box-shadow: 0 4px 10px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,255,255,.08);
+    display: grid; place-items: center; z-index: 6;
+    font-family: "Great Vibes", cursive; font-size: 2rem; color: #ffd9d9;
+    transition: transform .5s ease, opacity .5s ease;
+  }
+  .note {
+    position: absolute; left: 8%; right: 8%; top: 10%; bottom: 8%;
+    background: var(--cream); border-radius: 4px; z-index: 2;
+    transition: transform 1s ease .5s;
+    display: grid; place-items: center;
+    font-family: "Great Vibes", cursive; color: var(--rust); font-size: 1.8rem;
+  }
+  .envelope.open { animation: none; }
+  .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .seal { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  .envelope.open .note { transform: translateY(-70%); }
+  .tap { margin-top: 2rem; font-size: .95rem; letter-spacing: .2em; color: var(--blush); opacity: .7; animation: pulse 2s infinite; text-align: center; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-1deg); } }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* ---------- Hero ---------- */
+  section { position: relative; z-index: 6; padding: 6rem 1.25rem; max-width: 980px; margin: 0 auto; }
+  .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding-top: 3rem; }
+  .hero .ar { font-family: "Aref Ruqaa", serif; font-size: clamp(3rem, 12vw, 6rem); color: var(--gold); line-height: 1.1;
+    text-shadow: 0 0 30px rgba(224,180,106,.35); }
+  .hero h1 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(4.5rem, 20vw, 10rem); line-height: 1;
+    background: linear-gradient(90deg, var(--blush), var(--gold), var(--terracotta), var(--blush));
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 8s linear infinite; }
+  .hero .sub { font-style: italic; color: var(--blush); font-size: clamp(1.2rem, 4vw, 1.6rem); margin-top: .5rem; }
+  .scroll-cue { margin-top: 3rem; font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; animation: pulse 2.5s infinite; }
+  @keyframes shimmer { to { background-position: 300% 0; } }
+
+  /* ---------- Photo ---------- */
+  .photo-wrap { display: grid; place-items: center; }
+  .frame {
+    position: relative; width: min(460px, 88vw);
+    padding: 14px; border-radius: 240px 240px 18px 18px;
+    background: linear-gradient(160deg, var(--gold), #8a5a2b 50%, var(--gold));
+    box-shadow: 0 0 80px rgba(224,140,80,.35), 0 30px 60px rgba(0,0,0,.6);
+    animation: glow 4s ease-in-out infinite;
+  }
+  .frame img { display: block; width: 100%; border-radius: 228px 228px 10px 10px; aspect-ratio: 2/3; object-fit: cover; object-position: 50% 45%; }
+  .frame::after { /* candle flicker */
+    content: ""; position: absolute; inset: 14px; border-radius: 228px 228px 10px 10px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 85%, rgba(255,170,80,.25), transparent 60%);
+    mix-blend-mode: screen; animation: flicker 2.6s infinite;
+  }
+  .caption { text-align: center; margin-top: 1.6rem; font-family: "Great Vibes", cursive; font-size: clamp(2rem, 7vw, 2.8rem); color: var(--blush); }
+  @keyframes glow { 50% { box-shadow: 0 0 120px rgba(224,140,80,.5), 0 30px 60px rgba(0,0,0,.6); } }
+  @keyframes flicker { 0%,100% { opacity: .8 } 20% { opacity: .5 } 40% { opacity: 1 } 60% { opacity: .65 } 80% { opacity: .9 } }
+
+  /* ---------- Letter ---------- */
+  .letter {
+    background: linear-gradient(180deg, #fbefe4, #f3dfcd); color: #4a2618;
+    border-radius: 8px; padding: clamp(2rem, 6vw, 4rem);
+    box-shadow: 0 30px 70px rgba(0,0,0,.5);
+    max-width: 680px; margin: 0 auto; transform: rotate(-.6deg);
+  }
+  .letter h3 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 2.6rem; color: var(--rust); margin-bottom: 1rem; }
+  .letter p { margin-bottom: 1.1rem; font-size: 1.3rem; }
+  .letter .sign { font-family: "Great Vibes", cursive; font-size: 2.4rem; color: var(--rose); text-align: right; margin-top: 1.5rem; }
+
+  /* ---------- Reasons ---------- */
+  h2.title { text-align: center; font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4rem); color: var(--gold); margin-bottom: .4rem; }
+  .hint { text-align: center; font-style: italic; opacity: .7; margin-bottom: 2.5rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .card { perspective: 900px; height: 190px; cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+  .card-inner { position: relative; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; display: grid; place-items: center; padding: 1.2rem; text-align: center; }
+  .front { background: linear-gradient(150deg, var(--terracotta), #7a2f17); border: 1px solid rgba(224,180,106,.5); }
+  .front span { font-family: "Great Vibes", cursive; font-size: 3rem; color: var(--cream); }
+  .front small { position: absolute; bottom: .8rem; font-size: .8rem; letter-spacing: .2em; opacity: .7; }
+  .back { background: var(--cream); color: #4a2618; transform: rotateY(180deg); font-size: 1.1rem; line-height: 1.35; font-style: italic; }
+
+  /* ---------- Finale ---------- */
+  .finale { text-align: center; min-height: 80vh; display: grid; place-items: center; }
+  .finale .q { font-family: "Great Vibes", cursive; font-size: clamp(2.6rem, 9vw, 4.2rem); color: var(--cream); line-height: 1.2; }
+  .btns { margin-top: 2.5rem; display: flex; gap: 1.5rem; justify-content: center; align-items: center; min-height: 70px; position: relative; }
+  .btn { font: inherit; font-size: 1.3rem; padding: .7rem 2.2rem; border-radius: 999px; border: none; cursor: pointer; transition: transform .2s; }
+  .yes { background: linear-gradient(135deg, var(--rose), var(--terracotta)); color: #fff; box-shadow: 0 10px 30px rgba(163,23,43,.5); }
+  .yes:hover { transform: scale(1.08); }
+  .no { background: transparent; color: var(--blush); border: 1px solid rgba(242,198,176,.4); transition: transform .25s ease; }
+  .answer { margin-top: 2rem; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--gold); min-height: 3rem; font-family: "Aref Ruqaa", serif; }
+
+  footer { position: relative; z-index: 6; text-align: center; padding: 3rem 1rem 4rem; opacity: .6; font-style: italic; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body class="locked">
+<canvas id="petals"></canvas>
+
+<div id="intro">
+  <div>
+    <div class="intro-text">
+      <p>A letter for</p>
+      <h2>my Doaa</h2>
+    </div>
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <div class="flap"></div>
+      <div class="note">open me ♥</div>
+      <div class="seal">D</div>
+    </button>
+    <div class="tap">TAP TO OPEN</div>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="ar">دعاء</div>
+      <h1>Doaa</h1>
+      <p class="sub">the answer to every prayer I ever made</p>
+      <p class="scroll-cue">scroll slowly ↓</p>
+    </div>
+  </section>
+
+  <section class="photo-wrap reveal">
+    <div class="frame"><img src="us.jpg" alt="Doaa and Ahmed, smiling together at a candlelit table under flowers"></div>
+    <p class="caption">You &amp; me, always</p>
+  </section>
+
+  <section class="reveal">
+    <div class="letter">
+      <h3>My dearest Doaa,</h3>
+      <p>Your name means <em>a prayer</em>, and I think that is exactly what you are: the prayer I didn't know how to put into words, answered anyway.</p>
+      <p>Look at that photo. The flowers, the candles, the cake, they were all beautiful. But all I see is your smile. It is still my favorite place in the whole world.</p>
+      <p>Thank you for your patience with me, for your laugh that fixes my worst days, and for making every ordinary evening feel like a celebration.</p>
+      <p>I don't need a special occasion to tell you this. I just wanted you to open your phone today and find out, one more time, how loved you are.</p>
+      <p class="sign">Forever yours,<br>Ahmed</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="title">Reasons I love you</h2>
+    <p class="hint">tap each card</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="finale reveal">
+    <div>
+      <p class="q">Will you keep being<br>my favorite person, forever?</p>
+      <div class="btns">
+        <button class="btn yes" id="yes">Yes ♥</button>
+        <button class="btn no" id="no">No</button>
+      </div>
+      <p class="answer" id="answer"></p>
+    </div>
+  </section>
+</main>
+
+<footer>made with love, only for you</footer>
+
+<script>
+  // ----- Reasons -----
+  const reasons = [
+    "Your smile lights up every room, and every candle in it",
+    "You make home feel like home",
+    "Your kindness, even when no one is watching",
+    "The way you laugh at my jokes, even the bad ones",
+    "You believe in me more than I believe in myself",
+    "You are my calm in every storm",
+    "Every day with you is my favorite day",
+    "Because you are simply you"
+  ];
+  const cards = document.getElementById("cards");
+  reasons.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.innerHTML = `<div class="card-inner"><div class="face front"><span>${i + 1}</span><small>TAP</small></div><div class="face back">${r}</div></div>`;
+    b.onclick = () => { b.classList.toggle("flipped"); if (b.classList.contains("flipped")) burst(b, 8); };
+    cards.appendChild(b);
+  });
+
+  // ----- Petals -----
+  const cv = document.getElementById("petals"), ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, petals = [], hearts = [];
+  const colors = ["#f2c6b0", "#e39a72", "#c96a43", "#f6d8c8", "#d97b8a", "#a3172b"];
+  function resize() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
+  addEventListener("resize", resize); resize();
+  function petal(top) {
+    return { x: Math.random() * W, y: top ? -20 : Math.random() * H, s: (6 + Math.random() * 10) * devicePixelRatio,
+      vy: (.4 + Math.random() * .9) * devicePixelRatio, vx: (Math.random() - .5) * .6, r: Math.random() * 6.28,
+      vr: (Math.random() - .5) * .03, sway: Math.random() * 6.28, c: colors[Math.random() * colors.length | 0] };
+  }
+  for (let i = 0; i < (reduce ? 0 : 38); i++) petals.push(petal(false));
+  function drawPetal(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = .8;
+    ctx.beginPath(); ctx.moveTo(0, -p.s);
+    ctx.bezierCurveTo(p.s * .9, -p.s * .6, p.s * .6, p.s * .7, 0, p.s);
+    ctx.bezierCurveTo(-p.s * .6, p.s * .7, -p.s * .9, -p.s * .6, 0, -p.s);
+    ctx.fill(); ctx.restore();
+  }
+  function drawHeart(h) {
+    ctx.save(); ctx.translate(h.x, h.y); ctx.scale(h.s, h.s); ctx.globalAlpha = Math.max(h.life, 0); ctx.fillStyle = h.c;
+    ctx.beginPath(); ctx.moveTo(0, 3); ctx.bezierCurveTo(-10, -5, -4, -12, 0, -6); ctx.bezierCurveTo(4, -12, 10, -5, 0, 3);
+    ctx.fill(); ctx.restore();
+  }
+  function burst(el, n) {
+    const r = el.getBoundingClientRect(), d = devicePixelRatio;
+    for (let i = 0; i < n; i++) hearts.push({ x: (r.left + r.width / 2) * d, y: (r.top + r.height / 2) * d,
+      vx: (Math.random() - .5) * 8 * d, vy: (-Math.random() * 8 - 2) * d, s: (1 + Math.random() * 1.5) * d, life: 1,
+      c: colors[Math.random() * colors.length | 0] });
+  }
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach((p, i) => {
+      p.sway += .02; p.x += p.vx + Math.sin(p.sway) * .6; p.y += p.vy; p.r += p.vr;
+      if (p.y > H + 20) petals[i] = petal(true);
+      drawPetal(p);
+    });
+    hearts = hearts.filter(h => h.life > 0);
+    hearts.forEach(h => { h.x += h.vx; h.y += h.vy; h.vy += .25 * devicePixelRatio; h.life -= .012; drawHeart(h); });
+    requestAnimationFrame(loop);
+  })();
+
+  // ----- Envelope -----
+  const env = document.getElementById("envelope");
+  env.onclick = () => {
+    env.classList.add("open");
+    setTimeout(() => {
+      document.getElementById("intro").classList.add("gone");
+      document.body.classList.remove("locked");
+      burst(env, 30);
+    }, 1700);
+  };
+
+  // ----- Scroll reveal -----
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // ----- Finale -----
+  const no = document.getElementById("no"), yes = document.getElementById("yes"), answer = document.getElementById("answer");
+  const dodge = () => {
+    const x = (Math.random() - .5) * Math.min(innerWidth - 120, 500), y = (Math.random() - .5) * 140;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  no.addEventListener("mouseenter", dodge);
+  no.addEventListener("click", e => { e.preventDefault(); dodge(); answer.textContent = "That button doesn't work, try the other one 😉"; });
+  yes.onclick = () => {
+    for (let i = 0; i < 6; i++) setTimeout(() => burst(yes, 25), i * 180);
+    no.style.display = "none";
+    answer.textContent = "بحبك يا دعاء ♥ I love you";
+  };
+</script>
+</body>
+</html>

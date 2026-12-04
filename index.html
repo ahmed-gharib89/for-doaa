@@ -155,6 +155,50 @@
   .no { background: transparent; color: var(--blush); border: 1px solid rgba(242,198,176,.4); transition: transform .25s ease; }
   .answer { margin-top: 2rem; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--gold); min-height: 3rem; font-family: "Aref Ruqaa", serif; }
 
+  /* ---------- Counter ---------- */
+  .counter { margin-top: 2rem; font-size: 1.05rem; color: var(--blush); }
+  .counter b { display: block; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(2.6rem, 10vw, 3.6rem); color: var(--gold); line-height: 1.1; }
+
+  /* ---------- Timeline ---------- */
+  .story { max-width: 1100px; }
+  .chapter { position: relative; padding: 2.5rem 0 1rem; }
+  .chapter::before { content: ""; position: absolute; left: 50%; top: 0; height: 2.2rem; width: 1px; background: linear-gradient(transparent, var(--gold)); }
+  .ch-head { text-align: center; margin-bottom: 1.6rem; }
+  .ch-head .date { display: inline-block; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--night);
+    background: var(--gold); padding: .2rem .9rem; border-radius: 999px; }
+  .ch-head h3 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(2.3rem, 8vw, 3.4rem); color: var(--cream); line-height: 1.2; margin-top: .4rem; }
+  .polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem 1.2rem; }
+  .polaroid { width: min(300px, 82vw); background: #fdf8f2; padding: 12px 12px 0; border-radius: 3px; cursor: zoom-in;
+    box-shadow: 0 18px 40px rgba(0,0,0,.55); transform: rotate(var(--tilt)); transition: transform .4s ease, box-shadow .4s ease;
+    border: none; font: inherit; text-align: center; }
+  .polaroid:hover { transform: rotate(0) scale(1.04); box-shadow: 0 25px 60px rgba(0,0,0,.7); z-index: 2; }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #e9d9c8; }
+  .polaroid span { display: block; font-family: "Great Vibes", cursive; font-size: 1.45rem; color: #5a2a18; padding: .55rem .3rem .7rem; line-height: 1.15; }
+  .polaroid.drop { opacity: 0; transform: translateY(60px) rotate(calc(var(--tilt) * 4)); }
+  .polaroid.drop.in { opacity: 1; transform: rotate(var(--tilt)); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.9,.3,1.2); }
+
+  /* ---------- Scratch ---------- */
+  .scratch { text-align: center; }
+  .scratch-box { position: relative; width: min(380px, 86vw); margin: 0 auto; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(224,180,106,.35), 0 25px 60px rgba(0,0,0,.6); touch-action: none; }
+  .scratch-box img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+  .scratch-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity 1s ease; }
+
+  /* ---------- Lightbox ---------- */
+  #lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(15,7,4,.94); display: none; place-items: center; padding: 1rem; }
+  #lightbox.show { display: grid; }
+  #lightbox figure { max-width: 92vw; text-align: center; }
+  #lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+  #lightbox figcaption { font-family: "Great Vibes", cursive; font-size: clamp(1.6rem, 6vw, 2.2rem); color: var(--blush); margin-top: .6rem; }
+  .lb-btn { position: absolute; background: rgba(251,239,228,.1); color: var(--cream); border: none; width: 52px; height: 52px; border-radius: 50%;
+    font-size: 1.6rem; cursor: pointer; }
+  .lb-prev { left: 12px; top: 50%; } .lb-next { right: 12px; top: 50%; } .lb-close { right: 12px; top: 12px; }
+
+  /* ---------- Heart collage ---------- */
+  #heart { position: relative; width: min(520px, 92vw); aspect-ratio: 1; margin: 1.5rem auto 0; }
+  #heart img { position: absolute; width: 15%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 2px solid var(--cream);
+    box-shadow: 0 6px 16px rgba(0,0,0,.5); transform: translate(-50%, -50%); opacity: 0; transition: opacity .6s ease, top 1.1s cubic-bezier(.3,1.3,.5,1); }
+
   footer { position: relative; z-index: 6; text-align: center; padding: 3rem 1rem 4rem; opacity: .6; font-style: italic; }
 
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease, transform 1.2s ease; }
@@ -189,6 +233,7 @@
       <div class="ar">دعاء</div>
       <h1>Doaa</h1>
       <p class="sub">the answer to every prayer I ever made</p>
+      <p class="counter"><b id="days">0</b>days since the day I asked for your hand</p>
       <p class="scroll-cue">scroll slowly ↓</p>
     </div>
   </section>
@@ -196,6 +241,12 @@
   <section class="photo-wrap reveal">
     <div class="frame"><img src="us.jpg" alt="Doaa and Ahmed, smiling together at a candlelit table under flowers"></div>
     <p class="caption">You &amp; me, always</p>
+  </section>
+
+  <section class="story">
+    <h2 class="title reveal">Our story so far</h2>
+    <p class="hint reveal">tap any photo to see it big</p>
+    <div id="story"></div>
   </section>
 
   <section class="reveal">
@@ -223,13 +274,104 @@
         <button class="btn no" id="no">No</button>
       </div>
       <p class="answer" id="answer"></p>
+      <div id="heart" aria-hidden="true"></div>
     </div>
   </section>
 </main>
 
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Next photo">›</button>
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
+</div>
+
 <footer>made with love, only for you</footer>
 
 <script>
+  // ----- Our story: edit captions here. Each photo is photos/<id>.jpg -----
+  const story = [
+    { date: "Summer 2022", title: "Where it all began", photos: [
+      [41, "One of our earliest photos together"], [85, "That smile. I was already in trouble."], [84, "Our names, side by side, where they belong"] ] },
+    { date: "24 November 2022", title: "Your first birthday with me", photos: [
+      [411, "Happy birthday, under the lights"], [419, "And fireworks, because you deserve the sky"] ] },
+    { date: "25 November 2022", title: "The day I asked", photos: [
+      [445, "The day I came to ask for your hand"] ] },
+    { date: "Our engagement", title: "She said yes", photos: [
+      [15, "You laughed, and the whole room lit up"], [10, "The ring, and the start of forever"], [29, "Dancing like nobody was watching"], [505, "She said yes!"] ] },
+    { date: "2023", title: "Falling deeper", photos: [
+      [49, "Every outing with you felt like a holiday"], [60, "Evenings with you are my favorite"], [422, "Our first movie night"], [425, "Our first Eid al-Adha together"], [441, "You made my birthday unforgettable"] ] },
+    { date: "November 2023", title: "Your second birthday", photos: [
+      [345, "Your name, written in lights by the sea"], [351, "A table for two, and all the roses"] ] },
+    { date: "February 2024", title: "Katb el ketab", photos: [
+      [435, "The day you became my wife"], [436, "Signed, sealed, forever"] ] },
+    { scratch: 453 },
+    { date: "Our wedding", title: "Forever starts here", photos: [
+      [462, "Our first dance"], [469, "Hand in hand, from that day on"], [471, "Just us, under the night sky"], [447, "Black and white, and still full of color"] ] },
+    { date: "April 2024 · Dubai, Kuala Lumpur, Bali", title: "Our honeymoon", photos: [
+      [231, "Dubai: on top of the world, together"], [233, "Kuala Lumpur by night"], [255, "Bali: a nest just for two"], [336, "Inside a heart, where we live"],
+      [299, "The bluest water we have ever seen"], [329, "Pure joy under the waterfall"], [504, "Our Bali, in a painting"], [309, "Sunset on the beach"] ] },
+    { date: "November 2024 · Nuweiba", title: "Your third birthday", photos: [
+      [361, "Watching the sun go down over the mountains"], [360, "My queen of the desert"], [380, "A swing by the sea"] ] },
+    { date: "One year married", title: "Our first anniversary", photos: [
+      [403, "LOVE, Doaa"], [396, "One year down, a lifetime to go"], [402, "Swinging into year two"] ] },
+    { date: "November 2025", title: "Your fourth birthday", photos: [
+      [386, "Another year of you"], [393, "Still my favorite view"] ] },
+    { date: "2025 – 2026", title: "Adventures, always", photos: [
+      [129, "Summer smiles"], [144, "Winter by the sea"], [158, "Kayaking together"], [166, "Arms up, best day ever"],
+      [204, "Golden hour with my golden girl"], [503, "Us, in a painting"], [211, "Desert adventures"] ] },
+    { date: "2026", title: "So proud of you", photos: [
+      [509, "On stage, owning the room. I could not be prouder."] ] }
+  ];
+  const all = [];
+  const storyEl = document.getElementById("story");
+  story.forEach(ch => {
+    const sec = document.createElement("div");
+    if (ch.scratch) {
+      sec.className = "chapter scratch reveal";
+      sec.innerHTML = `<div class="ch-head"><span class="date">a little secret</span><h3>Scratch to remember our day</h3></div>
+        <div class="scratch-box"><img src="photos/${ch.scratch}.jpg" alt="Doaa and Ahmed on their wedding day"><canvas></canvas></div>`;
+      storyEl.appendChild(sec);
+      return;
+    }
+    sec.className = "chapter";
+    sec.innerHTML = `<div class="ch-head reveal"><span class="date">${ch.date}</span><h3>${ch.title}</h3></div><div class="polaroids"></div>`;
+    const row = sec.querySelector(".polaroids");
+    ch.photos.forEach(([id, cap]) => {
+      const n = all.push({ src: `photos/${id}.jpg`, cap }) - 1;
+      const b = document.createElement("button");
+      b.className = "polaroid drop";
+      b.style.setProperty("--tilt", `${(Math.random() * 6 - 3).toFixed(1)}deg`);
+      b.innerHTML = `<img src="photos/${id}.jpg" alt="${cap}" loading="lazy"><span>${cap}</span>`;
+      b.onclick = () => openLb(n);
+      row.appendChild(b);
+    });
+    storyEl.appendChild(sec);
+  });
+
+  // ----- Lightbox -----
+  const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  let cur = 0;
+  function openLb(n) { cur = (n + all.length) % all.length; lbImg.src = all[cur].src; lbImg.alt = lbCap.textContent = all[cur].cap; lb.classList.add("show"); }
+  const closeLb = () => lb.classList.remove("show");
+  document.getElementById("lb-prev").onclick = e => { e.stopPropagation(); openLb(cur - 1); };
+  document.getElementById("lb-next").onclick = e => { e.stopPropagation(); openLb(cur + 1); };
+  document.getElementById("lb-close").onclick = closeLb;
+  lb.onclick = e => { if (e.target === lb) closeLb(); };
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("show")) return;
+    if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") openLb(cur - 1); if (e.key === "ArrowRight") openLb(cur + 1);
+  });
+  let sx = null;
+  lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) openLb(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+  // ----- Days counter (since 25 Nov 2022, the day I asked) -----
+  const days = Math.floor((Date.now() - new Date(2022, 10, 25)) / 864e5);
+  const daysEl = document.getElementById("days");
+  let shown = 0;
+  const tick = () => { shown = Math.min(days, shown + Math.ceil(days / 90)); daysEl.textContent = shown.toLocaleString(); if (shown < days) requestAnimationFrame(tick); };
+
   // ----- Reasons -----
   const reasons = [
     "Your smile lights up every room, and every candle in it",
@@ -301,12 +443,43 @@
       document.getElementById("intro").classList.add("gone");
       document.body.classList.remove("locked");
       burst(env, 30);
+      tick();
     }, 1700);
   };
 
   // ----- Scroll reveal -----
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.querySelectorAll(".reveal, .polaroid.drop").forEach(el => io.observe(el));
+
+  // ----- Scratch card -----
+  document.querySelectorAll(".scratch-box").forEach(box => {
+    const c = box.querySelector("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+    let done = false, drawing = false, moves = 0;
+    function paint() {
+      c.width = box.clientWidth; c.height = box.clientHeight;
+      const grad = g.createLinearGradient(0, 0, c.width, c.height);
+      ["#b8893f", "#f3d28c", "#c99a4c", "#f7e0a8", "#a87a35"].forEach((col, i) => grad.addColorStop(i / 4, col));
+      g.globalCompositeOperation = "source-over"; g.fillStyle = grad; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = "rgba(90,42,24,.85)"; g.textAlign = "center";
+      g.font = `${c.width / 9}px "Great Vibes", cursive`; g.fillText("scratch me", c.width / 2, c.height / 2);
+      g.font = `${c.width / 16}px "Cormorant Garamond", serif`; g.fillText("with your finger ♥", c.width / 2, c.height / 2 + c.width / 9);
+    }
+    document.fonts.ready.then(paint); addEventListener("resize", () => { if (!done) paint(); });
+    function scratch(e) {
+      if (!drawing || done) return;
+      const r = c.getBoundingClientRect();
+      g.globalCompositeOperation = "destination-out"; g.beginPath();
+      g.arc(e.clientX - r.left, e.clientY - r.top, c.width / 11, 0, 6.28); g.fill();
+      if (++moves % 15 === 0) {
+        const px = g.getImageData(0, 0, c.width, c.height).data; let clear = 0;
+        for (let i = 3; i < px.length; i += 64) if (px[i] === 0) clear++;
+        if (clear / (px.length / 64) > .5) { done = true; c.style.opacity = 0; c.style.pointerEvents = "none"; for (let k = 0; k < 4; k++) setTimeout(() => burst(box, 25), k * 200); }
+      }
+    }
+    c.addEventListener("pointerdown", e => { drawing = true; c.setPointerCapture(e.pointerId); scratch(e); });
+    c.addEventListener("pointermove", scratch);
+    c.addEventListener("pointerup", () => drawing = false);
+  });
 
   // ----- Finale -----
   const no = document.getElementById("no"), yes = document.getElementById("yes"), answer = document.getElementById("answer");
@@ -319,7 +492,19 @@
   yes.onclick = () => {
     for (let i = 0; i < 6; i++) setTimeout(() => burst(yes, 25), i * 180);
     no.style.display = "none";
-    answer.textContent = "بحبك يا دعاء ♥ I love you";
+    answer.innerHTML = '<span dir="rtl">بحبك يا دعاء</span><br>I love you ♥';
+    // every photo of our story falls into a heart
+    const heart = document.getElementById("heart");
+    if (heart.childElementCount) return;
+    all.forEach((p, i) => {
+      const t = (i / all.length) * Math.PI * 2;
+      const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      const img = document.createElement("img");
+      img.src = p.src; img.alt = "";
+      img.style.left = `${50 + x * 2.6}%`; img.style.top = "-20%";
+      heart.appendChild(img);
+      setTimeout(() => { img.style.opacity = 1; img.style.top = `${46 - y * 2.6}%`; }, 300 + i * 90);
+    });
   };
 </script>
 </body>
